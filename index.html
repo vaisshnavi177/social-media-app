@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6fa">
+  <title>Gather — A little more social</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand bg-white border-bottom sticky-top">
+    <div class="container app-container">
+      <a class="navbar-brand fw-bold brand" href="#" aria-label="Gather home"><span class="brand-mark">g</span> gather</a>
+      <div class="d-flex align-items-center gap-3">
+        <button class="icon-button active" type="button" aria-label="Home">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+        </button>
+        <span class="avatar avatar-small" aria-label="Your profile">A</span>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container app-container py-4 py-lg-5">
+    <div class="row g-4 justify-content-center">
+      <aside class="col-lg-3 d-none d-lg-block">
+        <section class="side-card p-3">
+          <div class="profile-cover"></div>
+          <div class="profile-summary text-center">
+            <span class="avatar avatar-large">A</span>
+            <h1 class="h6 fw-bold mt-3 mb-1">Alex Morgan</h1>
+            <p class="text-muted small mb-3">@alexmorgan</p>
+            <div class="d-flex justify-content-around border-top pt-3">
+              <div><strong id="profile-post-count">0</strong><div class="small text-muted">Posts</div></div>
+              <div><strong>248</strong><div class="small text-muted">Friends</div></div>
+              <div><strong>18</strong><div class="small text-muted">Following</div></div>
+            </div>
+          </div>
+        </section>
+        <p class="small text-muted mt-3 px-2">A calmer corner of the internet. Made for sharing the little things.</p>
+      </aside>
+
+      <section class="col-12 col-md-9 col-lg-6" aria-label="Community feed">
+        <div class="feed-heading mb-3">
+          <div>
+            <p class="eyebrow mb-1">YOUR COMMUNITY</p>
+            <h2 class="h4 fw-bold mb-0">The feed</h2>
+          </div>
+          <span class="online-indicator"><span></span> All caught up</span>
+        </div>
+
+        <section class="card composer-card mb-4" aria-label="Create a post">
+          <div class="card-body">
+            <div class="d-flex gap-3">
+              <span class="avatar flex-shrink-0">A</span>
+              <div class="flex-grow-1">
+                <label class="visually-hidden" for="post-input">What would you like to share?</label>
+                <textarea id="post-input" class="form-control composer-input" rows="2" maxlength="500" placeholder="What’s on your mind, Alex?"></textarea>
+                <div class="composer-footer mt-3">
+                  <span class="small text-muted"><span id="char-count">0</span>/500</span>
+                  <button class="btn btn-primary px-4" type="button" id="publish-button" disabled>Share a thought <span aria-hidden="true">↗</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div id="feed" class="d-flex flex-column gap-3" aria-live="polite"></div>
+        <p id="empty-state" class="text-center text-muted py-5 d-none">Your feed is quiet. Start a conversation by sharing a thought.</p>
+      </section>
+
+      <aside class="col-lg-3 d-none d-lg-block">
+        <section class="side-card p-3">
+          <h2 class="h6 fw-bold mb-3">A little inspiration</h2>
+          <div class="prompt-card">
+            <span class="prompt-icon">✦</span>
+            <p class="small mb-0">What’s something small that made your day better?</p>
+          </div>
+          <div class="prompt-card mt-2">
+            <span class="prompt-icon">☀</span>
+            <p class="small mb-0">Share a song you can’t stop listening to.</p>
+          </div>
+        </section>
+        <p class="small text-muted mt-3 px-2">Be kind. Give people room to be themselves.</p>
+      </aside>
+    </div>
+  </main>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="app-toast" class="toast align-items-center text-bg-dark border-0" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" id="toast-message">Link copied.</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
